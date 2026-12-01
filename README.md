@@ -2,21 +2,36 @@
 
 > Checklist for launching your website
 
+Built with [Nuxt 4](https://nuxt.com) and [Pinia](https://pinia.vuejs.org). Progress is saved in the browser's localStorage.
+
+## Requirements
+
+Node.js 20.19 or newer.
+
 ## Build Setup
 
-``` bash
+```bash
 # install dependencies
-$ yarn install
+npm install
 
 # serve with hot reload at localhost:3000
-$ yarn dev
+npm run dev
 
-# build for production and launch server
-$ yarn build
-$ yarn start
+# generate the static site into .output/public
+npm run generate
 
-# generate static project
-$ yarn generate
+# preview the generated site locally
+npm run preview
+
+# lint
+npm run lint
 ```
 
-For detailed explanation on how things work, check out [Nuxt.js docs](https://nuxtjs.org).
+## Project structure
+
+- `app/data/checklist-items.js`: checklist content (see the field reference at the top of the file)
+- `app/config/checklist.js`: sections, phases, and project tags
+- `app/stores/checklist.js`: Pinia store for the user's progress and filters (persisted to localStorage)
+- `app/pages/index.vue`, `app/components/`: UI
+
+For details on how Nuxt works, see the [Nuxt docs](https://nuxt.com/docs).

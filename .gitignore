@@ -91,3 +91,6 @@ sw.*
 
 # VSCode settings
 .vscode/settings.json
+# Nuxt 3/4 output
+.output
+.data
