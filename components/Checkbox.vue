@@ -1,7 +1,7 @@
 <template>
   <a-checkbox
     :checked="checked"
-    :data-index="index"
+    :data-id="id"
     @change="onChange"
   >
     <slot />
@@ -10,9 +10,9 @@
 <script>
 export default {
   props: {
-    index: {
-      type: Number,
-      default: 0
+    id: {
+      type: String,
+      required: true
     },
     checked: {
       type: Boolean,
@@ -21,13 +21,7 @@ export default {
   },
   methods: {
     onChange (e) {
-      console.log(`checked = ${e.target.checked}`)
-      if (e.target.checked) {
-        console.log(e.target)
-        this.$store.dispatch('check', { checked: true, index: this.index })
-      } else {
-        this.$store.dispatch('check', { checked: false, index: this.index })
-      }
+      this.$store.dispatch('check', { id: this.id, checked: e.target.checked })
     },
   },
 }
