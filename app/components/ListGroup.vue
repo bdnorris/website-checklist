@@ -45,20 +45,23 @@ const items = computed(() => store.itemsBySection(props.section))
   padding: 0 0.5em;
   font-size: 12px;
   line-height: 20px;
-  color: rgba(0, 0, 0, 0.75);
-  background: #fafafa;
-  border: 1px solid #d9d9d9;
-  border-radius: 4px;
+  color: var(--color-text-strong);
+  background: var(--color-surface-tag);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
 }
 .tag--orange {
-  color: #d46b08;
-  background: #fff7e6;
-  border-color: #ffd591;
+  color: var(--tag-launch-text);
+  background: var(--tag-launch-bg);
+  border-color: var(--tag-launch-border);
 }
 .tag--purple {
-  color: #531dab;
-  background: #f9f0ff;
-  border-color: #d3adf7;
+  color: var(--tag-postlaunch-text);
+  background: var(--tag-postlaunch-bg);
+  border-color: var(--tag-postlaunch-border);
+}
+.content {
+  max-width: 75ch;
 }
 .content > p,
 .content > a {
@@ -69,10 +72,19 @@ const items = computed(() => store.itemsBySection(props.section))
   margin-left: 2rem;
   margin-bottom: 2em;
 }
+/* Links in running text are underlined so they don't rely on color alone (WCAG 1.4.1). */
+.content a {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.18em;
+}
+.content a:hover {
+  text-decoration-thickness: 2px;
+}
 .content code {
   font-size: 0.9em;
   padding: 0.1em 0.3em;
-  background: #f5f5f5;
+  background: var(--color-surface-muted);
   border-radius: 3px;
 }
 </style>

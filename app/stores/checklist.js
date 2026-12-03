@@ -4,12 +4,17 @@ import { projectTags } from '~/config/checklist'
 
 const defaultProjectTags = () => projectTags.map(t => t.value)
 
+// User state saved to localStorage by app/plugins/persist.client.js.
+export const PERSISTED_KEYS = ['siteName', 'checked', 'projectTags', 'phaseFilter']
+
 export const useChecklistStore = defineStore('checklist', {
   state: () => ({
     siteName: '',
     checked: [],
     projectTags: defaultProjectTags(),
     phaseFilter: 'all',
+    // True once saved progress has been restored on the client. Not persisted.
+    hydrated: false,
   }),
 
   getters: {
@@ -24,11 +29,13 @@ export const useChecklistStore = defineStore('checklist', {
       return section => this.visibleItems.filter(item => item.section === section)
     },
     isChecked: state => id => state.checked.includes(id),
+    completedCount (state) {
+      return this.applicableItems.filter(item => state.checked.includes(item.id)).length
+    },
     // Progress across every item that applies to this project (all phases).
-    percentage (state) {
-      const items = this.applicableItems
-      if (!items.length) { return 0 }
-      return (items.filter(item => state.checked.includes(item.id)).length / items.length) * 100
+    percentage () {
+      const total = this.applicableItems.length
+      return total ? (this.completedCount / total) * 100 : 0
     },
   },
 
@@ -42,14 +49,9 @@ export const useChecklistStore = defineStore('checklist', {
       }
     },
     reset () {
+      const { hydrated } = this
       this.$reset()
+      this.hydrated = hydrated
     },
-  },
-
-  // Same localStorage key and shape the Vuex version used (vuex-persist with
-  // key 'website-checklist-v2'), so existing saved progress carries over.
-  persist: {
-    key: 'website-checklist-v2',
-    pick: ['siteName', 'checked', 'projectTags', 'phaseFilter'],
   },
 })

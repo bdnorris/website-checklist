@@ -27,8 +27,8 @@ const store = useChecklistStore()
   gap: 0.6em;
   margin-bottom: 1em;
   cursor: pointer;
-  font-size: 22px;
-  line-height: 1.2;
+  font-size: clamp(18px, 1rem + 0.6vw, 22px);
+  line-height: 1.25;
 }
 
 .checklist-checkbox input {

@@ -2,22 +2,13 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-30',
 
-  // Progress lives only in localStorage, so there's nothing to render on the
-  // server. Client-only rendering avoids hydration mismatches; `nuxt generate`
-  // outputs a static site.
-  ssr: false,
-
+  // `nuxt generate` prerenders the checklist content to static HTML, so it
+  // shows before JavaScript runs. Saved progress (localStorage) is applied
+  // after hydration by app/plugins/persist.client.js.
   modules: [
     '@pinia/nuxt',
-    'pinia-plugin-persistedstate/nuxt',
     '@nuxt/eslint',
   ],
-
-  // The Nuxt module defaults to cookies; keep progress in localStorage like
-  // the old vuex-persist setup (also keeps it out of request headers).
-  piniaPluginPersistedstate: {
-    storage: 'localStorage',
-  },
 
   css: ['~/assets/css/main.css'],
 

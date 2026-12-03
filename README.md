@@ -31,7 +31,9 @@ npm run lint
 
 - `app/data/checklist-items.js`: checklist content (see the field reference at the top of the file)
 - `app/config/checklist.js`: sections, phases, and project tags
-- `app/stores/checklist.js`: Pinia store for the user's progress and filters (persisted to localStorage)
+- `app/stores/checklist.js`: Pinia store for the user's progress and filters
+- `app/plugins/persist.client.js`: saves that state to localStorage and restores it after the prerendered page loads
+- `app/assets/css/main.css`: design tokens (colors meet WCAG 2.2 AA) and global styles
 - `app/pages/index.vue`, `app/components/`: UI
 
 For details on how Nuxt works, see the [Nuxt docs](https://nuxt.com/docs).
