@@ -1,78 +1,58 @@
 <template>
-  <main class="container">
-    <header class="masthead">
-      <h1 class="title">
-        Website Launch Checklist for <strong>{{ store.siteName || '...' }}</strong>
-      </h1>
-      <input
-        v-model="store.siteName"
-        type="text"
-        class="input"
-        placeholder="For Site..."
-        aria-label="Site name"
-        autocomplete="off"
-      >
-      <button
-        type="button"
-        class="btn btn--primary"
-        @click="resetData"
-      >
-        Clear All Data
-      </button>
-    </header>
+  <div>
+    <ChecklistBar />
 
-    <ChecklistProgress />
+    <main class="page">
+      <header class="head">
+        <h1 class="head__title">
+          <span class="head__lead">Website Launch Checklist for</span>
+          {{ ' ' }}<span class="head__site">{{ store.siteName || 'Your site' }}</span>
+        </h1>
 
-    <section class="filters" aria-label="Checklist filters">
-      <fieldset>
-        <legend>This project:</legend>
-        <div class="option-group">
-          <label
-            v-for="tag in projectTags"
-            :key="tag.value"
-            class="option"
-          >
+        <div class="controls">
+          <div class="controls__site">
             <input
-              v-model="store.projectTags"
-              type="checkbox"
-              :value="tag.value"
+              v-model="store.siteName"
+              type="text"
+              class="field"
+              placeholder="Site name"
+              aria-label="Site name"
+              autocomplete="off"
             >
-            {{ tag.label }}
-          </label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Show:</legend>
-        <div class="segmented">
-          <label
-            v-for="phase in phaseOptions"
-            :key="phase.value"
-            class="segmented__option"
-          >
-            <input
-              v-model="store.phaseFilter"
-              type="radio"
-              name="phase"
-              :value="phase.value"
-            >
-            <span>{{ phase.label }}</span>
-          </label>
-        </div>
-      </fieldset>
-    </section>
+            <button type="button" class="btn-ghost" @click="resetData">
+              Clear all data
+            </button>
+          </div>
 
-    <ListGroup
-      v-for="section in sections"
-      :key="section.key"
-      :section="section.key"
-    >
-      {{ section.label }}
-    </ListGroup>
+          <fieldset class="controls__row">
+            <legend>This project</legend>
+            <div class="controls__pills">
+              <label v-for="tag in projectTags" :key="tag.value" class="pill">
+                <input v-model="store.projectTags" type="checkbox" :value="tag.value">
+                <span>{{ tag.label }}</span>
+              </label>
+            </div>
+          </fieldset>
 
-    <p v-if="!store.visibleItems.length" class="empty-state">
-      No checklist items match these filters. Try selecting more project options or a different phase.
-    </p>
-  </main>
+          <fieldset class="controls__row">
+            <legend>Show</legend>
+            <div class="controls__pills">
+              <label v-for="phase in phaseOptions" :key="phase.value" class="pill">
+                <input v-model="store.phaseFilter" type="radio" name="phase" :value="phase.value">
+                <span>{{ phase.label }}</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+      </header>
+
+      <ChecklistSection v-for="section in sections" :key="section.key" :section="section" />
+
+      <p v-if="!store.visibleItems.length" class="empty">
+        No checklist items match these filters. Try selecting more project options or a different phase.
+      </p>
+    </main>
+  </div>
 </template>
 
 <script setup>
@@ -91,204 +71,95 @@ useHead({ title: 'Website Launch Checklist' })
 </script>
 
 <style>
-.container {
+.page {
+  max-width: 1440px;
   margin: 0 auto;
-  min-height: 100vh;
-  max-width: 1024px;
-  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 1.5rem);
+  padding: 0 var(--gutter) 120px;
 }
 
-.masthead {
-  padding-top: 1em;
+.head {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  column-gap: 48px;
+  row-gap: 32px;
+  padding: clamp(32px, 5vw, 56px) 0 clamp(8px, 2vw, 16px);
 }
 
-.title {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
-  font-weight: 300;
+.head__title {
+  font-size: clamp(34px, 2rem + 2.2vw, 52px);
+  font-weight: 500;
   line-height: 1.05;
-  letter-spacing: 1px;
-  color: var(--color-heading);
+  letter-spacing: -0.03em;
   text-wrap: balance;
   overflow-wrap: anywhere;
-  margin-bottom: 0.5em;
 }
 
-.subtitle {
-  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.625rem);
-  font-weight: 300;
-  line-height: 1.2;
-  color: var(--color-subheading);
-  word-spacing: 5px;
-  margin-top: 0.5em;
-  padding-bottom: 15px;
+.head__lead {
+  color: var(--ink-3);
 }
 
-p {
-  font-size: 16px;
-  padding-left: 1.5em;
-  margin-bottom: 2.5em;
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 4px;
 }
 
-ul {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
-}
-ul > li {
-  font-size: 1em;
-  margin-bottom: 1em;
+.controls__site {
+  display: flex;
+  gap: 8px;
 }
 
-label {
-  font-size: 16px;
-}
-
-.filters {
-  margin-bottom: 3em;
-  padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius);
-}
-
-.filters fieldset {
+.controls__row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: start;
   border: 0;
   padding: 0;
   min-width: 0;
 }
 
-.filters fieldset + fieldset {
-  margin-top: 1.25em;
+.controls__row legend {
+  float: left;
+  padding: 5px 0 0;
+  font-size: 13px;
+  color: var(--ink-3);
 }
 
-.filters legend {
-  font-size: 16px;
-  font-weight: 600;
-  margin-bottom: 0.5em;
-}
-
-.option-group {
+.controls__pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5em 1.5em;
+  gap: 6px;
 }
 
-.option {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  min-height: 24px;
-  cursor: pointer;
+.empty {
+  margin-top: 48px;
+  color: var(--ink-3);
 }
 
-.option input {
-  accent-color: var(--color-primary);
-}
-
-/* Segmented control for the phase filter */
-.segmented {
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: auto;
-}
-
-.segmented__option {
-  position: relative;
-}
-
-.segmented__option input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.segmented__option span {
-  display: block;
-  height: 100%;
-  padding: 0 15px;
-  line-height: 30px;
-  text-align: center;
-  white-space: nowrap;
-  border: 1px solid var(--color-border-control);
-  margin-left: -1px;
-  background: var(--color-surface);
-  cursor: pointer;
-}
-
-.segmented__option:first-child span {
-  margin-left: 0;
-  border-radius: var(--radius) 0 0 var(--radius);
-}
-
-.segmented__option:last-child span {
-  border-radius: 0 var(--radius) var(--radius) 0;
-}
-
-.segmented__option span:hover {
-  color: var(--color-primary);
-}
-
-.segmented__option input:checked + span {
-  position: relative;
-  color: #fff;
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-}
-
-.segmented__option input:focus-visible + span {
-  position: relative;
-  z-index: 1;
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .segmented__option span {
-    transition: color 0.2s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out;
+@media (max-width: 56rem) {
+  .head {
+    grid-template-columns: 1fr;
   }
 }
 
-/* Narrow screens: four phases don't fit on one row, so use a 2×2 grid. */
 @media (max-width: 30rem) {
-  .segmented {
-    display: grid;
-    grid-auto-flow: row;
-    grid-template-columns: 1fr 1fr;
+  .controls__site {
+    flex-direction: column;
   }
 
-  .segmented__option span {
-    margin-left: 0;
-    margin-top: -1px;
+  .controls__site .btn-ghost {
+    align-self: flex-start;
   }
 
-  .segmented__option:nth-child(even) span {
-    margin-left: -1px;
+  .controls__row {
+    grid-template-columns: 1fr;
+    row-gap: 8px;
   }
 
-  .segmented__option:nth-child(-n + 2) span {
-    margin-top: 0;
+  .controls__row legend {
+    float: none;
+    padding: 0;
   }
-
-  .segmented__option:first-child span {
-    border-radius: var(--radius) 0 0 0;
-  }
-
-  .segmented__option:nth-child(2) span {
-    border-radius: 0 var(--radius) 0 0;
-  }
-
-  .segmented__option:nth-child(3) span {
-    border-radius: 0 0 0 var(--radius);
-  }
-
-  .segmented__option:last-child span {
-    border-radius: 0 0 var(--radius) 0;
-  }
-}
-
-.empty-state {
-  padding-left: 0;
-  color: var(--color-subheading);
 }
 </style>

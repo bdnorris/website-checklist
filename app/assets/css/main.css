@@ -1,54 +1,30 @@
-/* Global styles and design tokens. */
+/* Claim and Proof: one neutral scale, hairlines, and colour reserved for completed work. */
 
 :root {
-  /* Accent. #0958d9 gives 6.1:1 with white (button and selected-filter text) and on white (links). */
-  --color-primary: #0958d9;
-  --color-primary-hover: #003eb3;
-  --color-primary-subtle: #e6f4ff;
-  --color-selection: #bae0ff;
-  /* Complete-state progress fill. 3.2:1 against the track (WCAG 1.4.11). */
-  --color-success: #389e0d;
+  /* Neutral scale */
+  --surface-0: #fafafa;   /* page ground */
+  --surface-1: #ffffff;   /* raised: bar, inputs, pills */
+  --surface-2: #f2f2f2;   /* code, hover wash */
+  --line: #e5e5e5;        /* hairline separators */
+  --line-control: #858585; /* control boundaries, 3.3:1 on the ground (WCAG 1.4.11) */
+  --ink: #171717;
+  --ink-2: #525252;       /* proof text, 7.4:1 */
+  --ink-3: #6b6b6b;       /* labels and meta, 4.8:1 */
 
-  /* Text */
-  --color-text: #595959;
-  --color-text-strong: rgba(0, 0, 0, 0.85);
-  --color-heading: #35495e;
-  --color-subheading: #526488;
+  /* Earned colour: only completed work is green. */
+  --done: #15803d;        /* 4.7:1 as text; white check on it 5:1 */
+  --done-track: #e5e5e5;
+  /* The one state colour: time-critical launch-day items. */
+  --launch: #b42318;
 
-  /* Surfaces and lines */
-  --color-surface: #fff;
-  --color-surface-muted: #f5f5f5;
-  --color-surface-tag: #fafafa;
-  /* Control borders need 3:1 against the surface (WCAG 1.4.11). */
-  --color-border-control: #8c8c8c;
-  --color-border: #d9d9d9;
-  --color-border-subtle: #e8e8e8;
+  --selection: #e5e5e5;
+  --radius-control: 8px;
+  --radius-pill: 999px;
 
-  /* Phase tags (text ≥4.5:1 on their own background) */
-  --tag-launch-text: #ad4e00;
-  --tag-launch-bg: #fff7e6;
-  --tag-launch-border: #ffd591;
-  --tag-postlaunch-text: #531dab;
-  --tag-postlaunch-bg: #f9f0ff;
-  --tag-postlaunch-border: #d3adf7;
+  --font: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  --radius: 4px;
-  --font-sans: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI',
-    Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Quicksand', var(--font-sans);
-}
-
-html {
-  font-family: var(--font-sans);
-  font-size: 16px;
-  word-spacing: 1px;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-font-smoothing: antialiased;
-  box-sizing: border-box;
-  /* Keep focused or scrolled-to items clear of the pinned progress bar. */
-  scroll-padding-top: 4.5rem;
+  --gutter: clamp(16px, 5.5vw, 80px);
+  --bar-h: 52px;
 }
 
 *,
@@ -58,36 +34,45 @@ html {
   margin: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Keep jumped-to and focused content clear of the pinned bar. */
+  scroll-padding-top: calc(var(--bar-h) + 16px);
+}
+
 body {
-  color: var(--color-text);
-  background-color: var(--color-surface);
-  font-size: 14px;
-  line-height: 1.5;
-  caret-color: var(--color-primary);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--surface-0);
+  caret-color: var(--ink);
 }
 
 ::selection {
-  background: var(--color-selection);
-  color: var(--color-text-strong);
+  background: var(--selection);
+  color: var(--ink);
 }
 
-h1, h2, h3, h4, h5, h6 {
-  color: var(--color-text-strong);
-  font-weight: 500;
+ul {
+  list-style: none;
+  padding: 0;
 }
 
 a {
-  color: var(--color-primary);
-  text-decoration: none;
-}
-
-a:hover {
-  color: var(--color-primary-hover);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
 }
 
 .visually-hidden {
@@ -102,59 +87,89 @@ a:hover {
   border: 0;
 }
 
-/* Text input */
-.input {
-  display: block;
+/* Controls */
+.field {
   width: 100%;
-  margin-bottom: 1em;
-  padding: 6px 11px;
+  min-height: 40px;
+  padding: 8px 12px;
   font: inherit;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--color-text-strong);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-control);
-  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface-1);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
 }
 
-.input:hover {
-  border-color: var(--color-primary);
+.field::placeholder {
+  color: var(--ink-3);
 }
 
-.input:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: -1px;
-  border-color: var(--color-primary);
+.field:focus-visible {
+  outline-offset: 0;
 }
 
-/* Button */
-.btn {
-  display: inline-block;
-  min-height: 32px;
-  padding: 0 15px;
+.btn-ghost {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
   font: inherit;
-  font-size: 14px;
-  line-height: 30px;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-control);
   cursor: pointer;
 }
 
-.btn--primary {
-  color: #fff;
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
+.btn-ghost:hover {
+  background: var(--surface-2);
 }
 
-.btn--primary:hover {
-  background-color: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+/* Pill toggles: a real checkbox or radio inside, styled as a pill. */
+.pill {
+  position: relative;
+  display: inline-flex;
+}
+
+.pill input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pill span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface-1);
+  border: 1px solid var(--line-control);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.pill:hover span {
+  background: var(--surface-2);
+}
+
+.pill input:checked + span {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.pill input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a,
-  .input,
-  .btn {
-    transition: color 0.2s ease-out, background-color 0.2s ease-out, border-color 0.2s ease-out;
+  .pill span,
+  .btn-ghost {
+    transition: background-color 0.15s ease-out, color 0.15s ease-out;
   }
 }

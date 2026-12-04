@@ -1,0 +1,62 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-04T01:22:28.276Z",
+        "reason": "builder decision: unchosen direction-round sketch (user picked challenger-monochrome); throwaway exploration file, not shipped"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-12-04T01:22:28.300Z",
+        "reason": "builder decision: unchosen direction-round sketch (user picked challenger-monochrome); throwaway exploration file, not shipped"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sfmono-regular",
+        "files": [
+          "app/components/ChecklistItem.vue"
+        ],
+        "createdAt": "2026-12-04T01:29:35.698Z",
+        "reason": "builder decision: system mono stack for inline code only; DESIGN.md Typography declares it (Mono: ui-monospace, SFMono-Regular, Menlo) in prose, detector reads frontmatter only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-12-04T01:29:35.725Z",
+        "reason": "builder decision: direction-round exploration sketch written before DESIGN.md existed; not shipped code"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-12-04T01:29:35.753Z",
+        "reason": "builder decision: direction-round exploration sketch written before DESIGN.md existed; not shipped code"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-monochrome.html"
+        ],
+        "createdAt": "2026-12-04T01:29:35.778Z",
+        "reason": "builder decision: direction-round exploration sketch written before DESIGN.md existed; not shipped code"
+      }
+    ]
+  }
+}

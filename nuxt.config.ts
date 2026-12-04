@@ -10,7 +10,8 @@ export default defineNuxtConfig({
     '@nuxt/eslint',
   ],
 
-  css: ['~/assets/css/main.css'],
+  // Geist is self-hosted (no request to a font CDN).
+  css: ['@fontsource-variable/geist/wght.css', '~/assets/css/main.css'],
 
   app: {
     head: {

@@ -94,3 +94,7 @@ sw.*
 # Nuxt 3/4 output
 .output
 .data
+
+# Impeccable design artifacts (screenshots and exploration sketches)
+.impeccable/review/
+.impeccable/mocks/

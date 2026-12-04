@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T01:28:46+00:00",
+  "title": "Design System: Website Launch Checklist",
+  "extensions": {
+    "colorMeta": {
+      "done": {
+        "role": "primary",
+        "displayName": "Completed Green",
+        "canonical": "#15803d",
+        "tonalRamp": [
+          "#14532d",
+          "#166534",
+          "#15803d",
+          "#16a34a",
+          "#4ade80",
+          "#86efac",
+          "#bbf7d0",
+          "#dcfce7"
+        ],
+        "note": "Only for completed work. 4.8:1 on surface-0; white tick on it 5:1. Ramp synthesized; only #15803d is used."
+      },
+      "launch": {
+        "role": "secondary",
+        "displayName": "Launch-Day Red",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#7a271a",
+          "#912018",
+          "#b42318",
+          "#d92d20",
+          "#f04438",
+          "#fda29b",
+          "#fecdca",
+          "#fee4e2"
+        ],
+        "note": "The only state colour; launch-day tag only. 6.3:1 on surface-0. Ramp synthesized; only #b42318 is used."
+      },
+      "surface-0": {
+        "role": "neutral",
+        "displayName": "Page Ground",
+        "canonical": "#fafafa",
+        "tonalRamp": [
+          "#171717",
+          "#525252",
+          "#6b6b6b",
+          "#858585",
+          "#e5e5e5",
+          "#f2f2f2",
+          "#fafafa",
+          "#ffffff"
+        ],
+        "note": "Page background."
+      },
+      "surface-1": {
+        "role": "neutral",
+        "displayName": "Raised White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#171717",
+          "#525252",
+          "#6b6b6b",
+          "#858585",
+          "#e5e5e5",
+          "#f2f2f2",
+          "#fafafa",
+          "#ffffff"
+        ],
+        "note": "Bar, inputs, pills, checkbox face; text on ink-filled pills; tick on green."
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Wash Grey",
+        "canonical": "#f2f2f2",
+        "tonalRamp": [
+          "#171717",
+          "#525252",
+          "#6b6b6b",
+          "#858585",
+          "#e5e5e5",
+          "#f2f2f2",
+          "#fafafa",
+          "#ffffff"
+        ],
+        "note": "Hover wash and inline-code chip."
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e5e5e5",
+        "tonalRamp": [
+          "#171717",
+          "#525252",
+          "#6b6b6b",
+          "#858585",
+          "#e5e5e5",
+          "#f2f2f2",
+          "#fafafa",
+          "#ffffff"
+        ],
+        "note": "1px separators. CSS aliases --done-track and --selection share this value."
+      },
+      "line-control": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#858585",
+        "tonalRamp": [
+          "#171717",
+          "#525252",
+          "#6b6b6b",
+          "#858585",
+          "#e5e5e5",
+          "#f2f2f2",
+          "#fafafa",
+          "#ffffff"
+        ],
+        "note": "Borders on all controls and link underlines; 3.5:1 on ground (WCAG 1.4.11)."
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#171717",
+        "tonalRamp": [
+          "#171717",
+          "#525252",
+          "#6b6b6b",
+          "#858585",
+          "#e5e5e5",
+          "#f2f2f2",
+          "#fafafa",
+          "#ffffff"
+        ],
+        "note": "Headings, claims, links, selected-pill fill, focus ring."
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Proof Grey",
+        "canonical": "#525252",
+        "tonalRamp": [
+          "#171717",
+          "#525252",
+          "#6b6b6b",
+          "#858585",
+          "#e5e5e5",
+          "#f2f2f2",
+          "#fafafa",
+          "#ffffff"
+        ],
+        "note": "Proof body text; 7.5:1."
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Meta Grey",
+        "canonical": "#6b6b6b",
+        "tonalRamp": [
+          "#171717",
+          "#525252",
+          "#6b6b6b",
+          "#858585",
+          "#e5e5e5",
+          "#f2f2f2",
+          "#fafafa",
+          "#ffffff"
+        ],
+        "note": "Labels, counts, placeholders, headline lead, done claims; 5.1:1."
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page headline only; lead in ink-3, site name in ink; balanced wrap."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, sentence case."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Claim titles (checkbox labels); dim to ink-3 when checked."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Proof text (max 68ch), inputs; the bar's site name at 500."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills and the jump select. Legends use 13px at 400 in ink-3."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Claim meta (Launch day, Post-launch, Recommended) and the bar's 'all phases' note."
+      }
+    },
+    "shadows": [],
+    "focus": [
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--ink); outline-offset: 2px",
+        "purpose": "Every interactive control; fields use offset 0."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-fade",
+        "value": "0.15s ease-out",
+        "purpose": "Background/colour/border changes on pills, ghost buttons, checkbox fill."
+      },
+      {
+        "name": "check-pop",
+        "value": "transform 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Checkbox tick scaling in."
+      },
+      {
+        "name": "progress-grow",
+        "value": "width 0.3s ease-out",
+        "purpose": "Progress line value (WebKit)."
+      },
+      {
+        "name": "jump-scroll",
+        "value": "scrollIntoView smooth",
+        "purpose": "Section jump; instant under reduced motion."
+      },
+      {
+        "name": "reduced-motion-gate",
+        "value": "@media (prefers-reduced-motion: no-preference)",
+        "purpose": "All transitions live inside this query."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "56rem",
+        "purpose": "Max-width: header, section heads and pairs go single-column; proof indents 32px."
+      },
+      {
+        "name": "bar-compact",
+        "value": "40rem",
+        "purpose": "Max-width: bar gap 10px, site name capped at 30%."
+      },
+      {
+        "name": "narrow",
+        "value": "30rem",
+        "purpose": "Max-width: site field and button stack; legends above pills."
+      }
+    ],
+    "layout": {
+      "maxWidth": "1440px",
+      "split": "5fr 7fr",
+      "splitGap": "48px",
+      "barHeight": "52px",
+      "scrollPaddingTop": "calc(52px + 16px)",
+      "pairPadding": "22px 0",
+      "proofMeasure": "68ch"
+    }
+  },
+  "components": [
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The only button style: transparent with a hairline control border; hover washes grey.",
+      "html": "<button type=\"button\" class=\"ds-btn-ghost\">Clear all data</button>",
+      "css": ":host, :root { --surface-0:#fafafa; --surface-1:#ffffff; --surface-2:#f2f2f2; --line:#e5e5e5; --line-control:#858585; --ink:#171717; --ink-2:#525252; --ink-3:#6b6b6b; --done:#15803d; --done-track:#e5e5e5; --launch:#b42318; --radius-control:8px; --radius-pill:999px; --font:'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-btn-ghost { min-height: 40px; padding: 0 14px; font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--ink); background: transparent; border: 1px solid var(--line-control); border-radius: var(--radius-control); cursor: pointer; transition: background-color 0.15s ease-out; } .ds-btn-ghost:hover { background: var(--surface-2); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Site name input: white, hairline control border, 8px radius, ink focus ring.",
+      "html": "<input class=\"ds-field\" type=\"text\" placeholder=\"Site name\" aria-label=\"Site name\">",
+      "css": ":host, :root { --surface-0:#fafafa; --surface-1:#ffffff; --surface-2:#f2f2f2; --line:#e5e5e5; --line-control:#858585; --ink:#171717; --ink-2:#525252; --ink-3:#6b6b6b; --done:#15803d; --done-track:#e5e5e5; --launch:#b42318; --radius-control:8px; --radius-pill:999px; --font:'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-field { width: 100%; min-height: 40px; padding: 8px 12px; font-family: var(--font); font-size: 15px; line-height: 1.6; color: var(--ink); background: var(--surface-1); border: 1px solid var(--line-control); border-radius: var(--radius-control); } .ds-field::placeholder { color: var(--ink-3); } .ds-field:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; }"
+    },
+    {
+      "name": "Pill Toggles",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Real checkboxes/radios styled as pills; selected fills near-black, never green.",
+      "html": "<div class=\"ds-pills\"><label class=\"ds-pill\"><input type=\"checkbox\" checked><span>Uses a CMS</span></label><label class=\"ds-pill\"><input type=\"checkbox\"><span>Has forms</span></label><label class=\"ds-pill\"><input type=\"checkbox\"><span>Multilingual</span></label></div>",
+      "css": ":host, :root { --surface-0:#fafafa; --surface-1:#ffffff; --surface-2:#f2f2f2; --line:#e5e5e5; --line-control:#858585; --ink:#171717; --ink-2:#525252; --ink-3:#6b6b6b; --done:#15803d; --done-track:#e5e5e5; --launch:#b42318; --radius-control:8px; --radius-pill:999px; --font:'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-pills { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font); } .ds-pill { position: relative; display: inline-flex; } .ds-pill input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; } .ds-pill span { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--ink); background: var(--surface-1); border: 1px solid var(--line-control); border-radius: var(--radius-pill); white-space: nowrap; transition: background-color 0.15s ease-out, color 0.15s ease-out; } .ds-pill:hover span { background: var(--surface-2); } .ds-pill input:checked + span { color: #fff; background: var(--ink); border-color: var(--ink); } .ds-pill input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }"
+    },
+    {
+      "name": "Pinned Bar",
+      "kind": "nav",
+      "refersTo": "bar",
+      "description": "Sticky white bar: site name, section jump select, tabular count with an 'all phases' note under a phase filter, and a full-width 2px green progress line on its bottom edge.",
+      "html": "<div class=\"ds-bar\"><div class=\"ds-bar__inner\"><span class=\"ds-bar__site\">Acme Outdoor</span><select class=\"ds-bar__jump\" aria-label=\"Jump to section\"><option>SEO Basics · 2/13</option></select><span class=\"ds-bar__count\"><strong>2</strong> / 99<span class=\"ds-bar__scope\">all phases</span></span></div><progress class=\"ds-bar__line\" value=\"2\" max=\"99\" aria-label=\"Checklist progress\"></progress></div>",
+      "css": ":host, :root { --surface-0:#fafafa; --surface-1:#ffffff; --surface-2:#f2f2f2; --line:#e5e5e5; --line-control:#858585; --ink:#171717; --ink-2:#525252; --ink-3:#6b6b6b; --done:#15803d; --done-track:#e5e5e5; --launch:#b42318; --radius-control:8px; --radius-pill:999px; --font:'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-bar { position: relative; font-family: var(--font); font-size: 15px; color: var(--ink); background: var(--surface-1); border-bottom: 1px solid var(--line); } .ds-bar__inner { display: flex; align-items: center; gap: 20px; height: 52px; padding: 0 24px; } .ds-bar__site { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22ch; } .ds-bar__jump { min-height: 32px; width: 240px; padding: 0 28px 0 10px; font: inherit; font-size: 13px; font-weight: 500; color: var(--ink); background: var(--surface-1) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23171717' stroke-width='1.5'/%3E%3C/svg%3E\") no-repeat right 10px center; border: 1px solid var(--line-control); border-radius: var(--radius-control); appearance: none; cursor: pointer; } .ds-bar__jump:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; } .ds-bar__count { margin-left: auto; color: var(--ink-3); font-variant-numeric: tabular-nums; } .ds-bar__count strong { font-size: 16px; font-weight: 500; color: var(--ink); } .ds-bar__scope { margin-left: 6px; font-size: 12px; } .ds-bar__line { position: absolute; left: 0; right: 0; bottom: -1px; display: block; width: 100%; height: 2px; appearance: none; border: 0; background: var(--done-track); } .ds-bar__line::-webkit-progress-bar { background: var(--done-track); } .ds-bar__line::-webkit-progress-value { background: var(--done); transition: width 0.3s ease-out; } .ds-bar__line::-moz-progress-bar { background: var(--done); }"
+    },
+    {
+      "name": "Claim and Proof Pair",
+      "kind": "custom",
+      "refersTo": "claim-title",
+      "description": "Signature unit: green-filling checkbox and claim on the left (5fr), proof text with inline '·'-separated sources on the right (7fr), hairline above.",
+      "html": "<ul class=\"ds-list\"><li class=\"ds-pair\"><div class=\"ds-claim\"><input id=\"ds-i1\" type=\"checkbox\" class=\"ds-box\"><div><label for=\"ds-i1\" class=\"ds-claim__title\">Staging blocks are removed in production</label><p class=\"ds-claim__meta\"><span class=\"ds-launch\">Launch day</span><span>Recommended</span></p></div></div><div class=\"ds-proof\"><p>Staging sites are usually hidden with a <code>noindex</code> header. These settings often get copied to production by <a href=\"#\">accident</a>.</p><ul class=\"ds-sources\"><li><a href=\"#\">Google: Robots.txt</a></li><li><a href=\"#\">Block indexing</a></li></ul></div></li></ul>",
+      "css": ":host, :root { --surface-0:#fafafa; --surface-1:#ffffff; --surface-2:#f2f2f2; --line:#e5e5e5; --line-control:#858585; --ink:#171717; --ink-2:#525252; --ink-3:#6b6b6b; --done:#15803d; --done-track:#e5e5e5; --launch:#b42318; --radius-control:8px; --radius-pill:999px; --font:'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-list { list-style: none; padding: 0; margin: 0; font-family: var(--font); font-size: 15px; line-height: 1.6; color: var(--ink); } .ds-pair { display: grid; grid-template-columns: 5fr 7fr; column-gap: 48px; padding: 22px 0; border-top: 1px solid var(--line); } .ds-claim { display: flex; align-items: flex-start; gap: 14px; } .ds-box { flex: none; width: 18px; height: 18px; margin: 3px 0 0; appearance: none; background: var(--surface-1); border: 1.5px solid var(--line-control); border-radius: 4px; cursor: pointer; display: grid; place-content: center; transition: background-color 0.15s ease-out, border-color 0.15s ease-out; } .ds-box::after { content: ''; width: 5px; height: 10px; margin-top: -2px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-box:checked { background: var(--done); border-color: var(--done); } .ds-box:checked::after { transform: rotate(45deg) scale(1); } .ds-box:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; } .ds-claim__title { display: block; font-size: 17px; font-weight: 500; line-height: 1.4; cursor: pointer; } .ds-pair:has(.ds-box:checked) .ds-claim__title { color: var(--ink-3); } .ds-claim__meta { display: flex; gap: 10px; margin: 4px 0 0; font-size: 12px; font-weight: 500; color: var(--ink-3); } .ds-launch { color: var(--launch); } .ds-proof { max-width: 68ch; color: var(--ink-2); } .ds-proof p { margin: 0; } .ds-proof > * + * { margin-top: 10px; } .ds-proof a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-control); text-decoration-thickness: 1px; text-underline-offset: 0.22em; } .ds-proof a:hover { text-decoration-color: var(--ink); } .ds-proof a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; } .ds-proof code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; padding: 0.1em 0.35em; background: var(--surface-2); border-radius: 4px; } .ds-sources { display: flex; flex-wrap: wrap; gap: 2px 0; list-style: none; padding: 0; } .ds-sources li:not(:last-child)::after { content: '\\00B7'; margin: 0 10px; color: var(--ink-3); }"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "section-count",
+      "description": "Section title left, tabular 'x of y done' right; the count turns green only when the section is complete.",
+      "html": "<div class=\"ds-sh\"><h2 class=\"ds-sh__title\">SEO Basics</h2><p class=\"ds-sh__count\">2 of 13 done</p></div><div class=\"ds-sh\"><h2 class=\"ds-sh__title\">DNS and SSL</h2><p class=\"ds-sh__count is-complete\">6 of 6 done</p></div>",
+      "css": ":host, :root { --surface-0:#fafafa; --surface-1:#ffffff; --surface-2:#f2f2f2; --line:#e5e5e5; --line-control:#858585; --ink:#171717; --ink-2:#525252; --ink-3:#6b6b6b; --done:#15803d; --done-track:#e5e5e5; --launch:#b42318; --radius-control:8px; --radius-pill:999px; --font:'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-sh { display: grid; grid-template-columns: 5fr 7fr; column-gap: 48px; align-items: baseline; padding-bottom: 14px; font-family: var(--font); } .ds-sh__title { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; color: var(--ink); } .ds-sh__count { margin: 0; font-size: 14px; color: var(--ink-3); font-variant-numeric: tabular-nums; } .ds-sh__count.is-complete { color: var(--done); font-weight: 500; }"
+    },
+    {
+      "name": "Headline",
+      "kind": "custom",
+      "refersTo": "display",
+      "description": "Two-tone display headline: muted lead, site name in ink.",
+      "html": "<h1 class=\"ds-h1\"><span class=\"ds-h1__lead\">Website Launch Checklist for</span> Acme Outdoor</h1>",
+      "css": ":host, :root { --surface-0:#fafafa; --surface-1:#ffffff; --surface-2:#f2f2f2; --line:#e5e5e5; --line-control:#858585; --ink:#171717; --ink-2:#525252; --ink-3:#6b6b6b; --done:#15803d; --done-track:#e5e5e5; --launch:#b42318; --radius-control:8px; --radius-pill:999px; --font:'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; } .ds-h1 { margin: 0; font-family: var(--font); font-size: clamp(34px, 2rem + 2.2vw, 52px); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; } .ds-h1__lead { color: var(--ink-3); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Claim and Proof",
+    "overview": "Every checklist item is a claim with its proof: the task sits on the left as a short, ticked-off statement, and the reason and its sources sit beside it on the right. The whole page is built on that 5/7 split, repeated from the header down through every section and every item, so reading across a row is always \"what\" then \"why\".\n\nThe world is one neutral scale, from near-white (#fafafa) to near-black (#171717), held together by hairline rules rather than boxes, cards or shadows. Geist Variable carries everything at only two weights. Selection fills near-black; nothing is tinted for decoration. Colour is earned: green appears only where work is complete (a ticked box, the progress line, a finished section's count), and launch-day red is the only state colour. A glance at the page shows how much is done because nothing else competes for colour.\n\nDensity is calm rather than packed: generous gaps between sections, 22px of air around each claim/proof pair, and proof text capped at a readable measure. It is a working tool that gets read in place, so it stays quiet, legible and keyboard-first (WCAG 2.2 AA is the floor).",
+    "keyCharacteristics": [
+      "5/7 claim/proof split, repeated at every level, collapsing to one column below 56rem.",
+      "One neutral scale and 1px hairlines; no shadows, no cards.",
+      "Geist Variable at weights 400 and 500 only.",
+      "Green only for completed work; red only for launch-day items.",
+      "A pinned white bar with a full-width 2px progress line along its bottom edge."
+    ],
+    "rules": [
+      {
+        "name": "The Colour Is Earned Rule",
+        "body": "Green appears only for completed work: checked boxes, the progress line, a finished section count. If an element is green, it must mean \"done\". Nothing else on the page is coloured except launch-day red.",
+        "section": "colors"
+      },
+      {
+        "name": "The One State Colour Rule",
+        "body": "Launch-day red marks time-critical launch-day items and nothing else. New states (errors, warnings, info) are expressed with ink, weight and copy, not new hues.",
+        "section": "colors"
+      },
+      {
+        "name": "The Near-Black Selection Rule",
+        "body": "A selected toggle fills with ink and turns its text white. Selection never borrows the green, because selection is not completion.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Weights Rule",
+        "body": "Only 400 and 500 exist. Emphasis inside proof text (`strong`) is 500 in ink, never bold 600/700.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Count Rule",
+        "body": "Every number that changes as you work (bar count, section counts, jump-menu tallies) uses tabular figures so counts never jitter.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headings, buttons, pills and labels are sentence case. No all-caps, no letter-spaced labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Split Rule",
+        "body": "Anything that sits in the main column and has a left and right part uses the 5fr / 7fr grid with a 48px gap, so it aligns with every claim/proof pair.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hairline Not Shadow Rule",
+        "body": "Separate things with a 1px line or a change of surface, never a box-shadow or a card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reserve Completed Green (#15803d) for completed work only: checked boxes, the progress line value, and a finished section's count.",
+      "Do use Launch-Day Red (#b42318) only for the \"Launch day\" tag.",
+      "Do fill selected toggles with ink (#171717) and white text.",
+      "Do keep to two weights, 400 and 500.",
+      "Do use tabular figures for every live count.",
+      "Do align any two-part row to the 5fr / 7fr grid with a 48px gap.",
+      "Do separate content with 1px hairlines (#e5e5e5) and give every control a 1px control-edge border (#858585).",
+      "Do run the progress line full width along the bar's bottom edge, and label the bar count \"all phases\" whenever a phase filter is active.",
+      "Do run link-only source lists inline with \"·\" separators; keep bullets for lists with their own text.",
+      "Do gate every transition behind `prefers-reduced-motion: no-preference` and keep the 2px ink focus ring on every control."
+    ],
+    "donts": [
+      "Don't introduce a new hue for status, emphasis, links or decoration; express it with ink, weight and copy.",
+      "Don't use green for selection, hover or anything that is not finished work.",
+      "Don't use font weights other than 400 and 500.",
+      "Don't add box-shadows or wrap items in cards.",
+      "Don't use radii other than 4px, 8px and fully rounded.",
+      "Don't use all-caps or letter-spaced labels."
+    ]
+  }
+}
