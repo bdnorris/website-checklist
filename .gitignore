@@ -98,3 +98,7 @@ sw.*
 # Impeccable design artifacts (screenshots and exploration sketches)
 .impeccable/review/
 .impeccable/mocks/
+
+# Local agent skills
+.claude/skills
+.cursor/skills
