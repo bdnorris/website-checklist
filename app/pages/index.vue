@@ -77,12 +77,24 @@ useHead({ title: 'Website Launch Checklist' })
   padding: 0 var(--gutter) 120px;
 }
 
+/* The brand region: a full-bleed blue band behind the headline and controls. */
 .head {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 5fr 7fr;
   column-gap: 48px;
   row-gap: 32px;
-  padding: clamp(32px, 5vw, 56px) 0 clamp(8px, 2vw, 16px);
+  padding: clamp(32px, 5vw, 56px) 0 clamp(24px, 3vw, 40px);
+}
+
+.head::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: var(--accent-wash);
+  border-bottom: 1px solid var(--line);
 }
 
 .head__title {
@@ -96,6 +108,10 @@ useHead({ title: 'Website Launch Checklist' })
 
 .head__lead {
   color: var(--ink-3);
+}
+
+.head__site {
+  color: var(--accent);
 }
 
 .controls {

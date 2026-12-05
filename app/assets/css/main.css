@@ -1,23 +1,32 @@
-/* Claim and Proof: one neutral scale, hairlines, and colour reserved for completed work. */
+/* Claim and Proof, in blue: a cool neutral scale and hairlines carry the page,
+   brand blue owns the header band and every choice you make, green means done,
+   and red marks launch day. Nothing else is coloured. */
 
 :root {
-  /* Neutral scale */
-  --surface-0: #fafafa;   /* page ground */
+  /* Cool neutral scale, tinted toward the brand blue */
+  --surface-0: #f7f9fc;   /* page ground */
   --surface-1: #ffffff;   /* raised: bar, inputs, pills */
-  --surface-2: #f2f2f2;   /* code, hover wash */
-  --line: #e5e5e5;        /* hairline separators */
-  --line-control: #858585; /* control boundaries, 3.3:1 on the ground (WCAG 1.4.11) */
-  --ink: #171717;
-  --ink-2: #525252;       /* proof text, 7.4:1 */
-  --ink-3: #6b6b6b;       /* labels and meta, 4.8:1 */
+  --surface-2: #edf1f7;   /* code chips */
+  --line: #e2e7ef;        /* hairline separators */
+  --line-control: #7c8799; /* control boundaries, 3.3:1 on the brand wash (WCAG 1.4.11) */
+  --ink: #111827;
+  --ink-2: #4b5565;       /* proof text, 7.2:1 */
+  --ink-3: #5d6880;       /* labels and meta, 4.9:1 on the brand wash */
 
   /* Earned colour: only completed work is green. */
   --done: #15803d;        /* 4.7:1 as text; white check on it 5:1 */
-  --done-track: #e5e5e5;
-  /* The one state colour: time-critical launch-day items. */
+  --done-track: #e2e7ef;
+  /* Time-critical launch-day items: the only warm colour. */
   --launch: #b42318;
+  --launch-wash: #fdeceb; /* launch text on it 5.7:1 */
 
-  --selection: #e5e5e5;
+  /* Brand blue: the header band, selection, focus, links. Never means "done". */
+  --accent: #1d4ed8;      /* 6.3:1 on the ground; white on it 6.7:1 */
+  --accent-strong: #1e40af; /* hover on filled blue */
+  --accent-soft: #9db8f2; /* link underlines at rest */
+  --accent-wash: #eef3fd; /* header band, hover washes */
+
+  --selection: #d6e2fb;
   --radius-control: 8px;
   --radius-pill: 999px;
 
@@ -49,7 +58,7 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background: var(--surface-0);
-  caret-color: var(--ink);
+  caret-color: var(--accent);
 }
 
 ::selection {
@@ -67,7 +76,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -121,7 +130,9 @@ a {
 }
 
 .btn-ghost:hover {
-  background: var(--surface-2);
+  background: var(--accent-wash);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Pill toggles: a real checkbox or radio inside, styled as a pill. */
@@ -153,23 +164,29 @@ a {
 }
 
 .pill:hover span {
-  background: var(--surface-2);
+  background: var(--accent-wash);
+  border-color: var(--accent);
 }
 
 .pill input:checked + span {
   color: #fff;
-  background: var(--ink);
-  border-color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.pill:hover input:checked + span {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
 }
 
 .pill input:focus-visible + span {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .pill span,
   .btn-ghost {
-    transition: background-color 0.15s ease-out, color 0.15s ease-out;
+    transition: background-color 0.15s ease-out, color 0.15s ease-out, border-color 0.15s ease-out;
   }
 }

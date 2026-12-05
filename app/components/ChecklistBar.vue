@@ -3,7 +3,6 @@
     <div class="bar__inner">
       <span class="bar__site">{{ store.siteName || 'Your site' }}</span>
 
-
       <label class="bar__jump">
         <span class="visually-hidden">Jump to section</span>
         <select :value="current" @change="jump($event.target.value)">
@@ -127,6 +126,7 @@ watch(sectionsWithCounts, () => nextTick(updateCurrent))
 
 .bar__site {
   flex: 0 1 auto;
+  color: var(--accent);
   min-width: 0;
   max-width: 22ch;
   overflow: hidden;
@@ -143,7 +143,7 @@ watch(sectionsWithCounts, () => nextTick(updateCurrent))
   font-size: 13px;
   font-weight: 500;
   color: var(--ink);
-  background: var(--surface-1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23171717' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
+  background: var(--surface-1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23111827' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;
   border: 1px solid var(--line-control);
   border-radius: var(--radius-control);
   appearance: none;
@@ -187,7 +187,7 @@ watch(sectionsWithCounts, () => nextTick(updateCurrent))
 }
 
 .bar__count strong {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   color: var(--ink);
 }

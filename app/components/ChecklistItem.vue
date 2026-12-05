@@ -58,6 +58,10 @@ const proofHtml = computed(() => props.item.info.replace(/<ul>([\s\S]*?)<\/ul>/g
   gap: 14px;
 }
 
+.claim__box:hover:not(:checked) {
+  border-color: var(--accent);
+}
+
 .claim__box {
   flex: none;
   width: 18px;
@@ -111,16 +115,22 @@ const proofHtml = computed(() => props.item.info.replace(/<ul>([\s\S]*?)<\/ul>/g
 
 .claim__meta {
   display: flex;
-  gap: 10px;
-  margin-top: 4px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 6px;
   font-size: 12px;
   font-weight: 500;
+  line-height: 1.6;
   color: var(--ink-3);
 }
 
+/* Launch day is the one tag that earns a chip: time-critical, and the only warm colour. */
 .claim__launch {
+  padding: 0 8px;
   color: var(--launch);
-  font-weight: 500;
+  background: var(--launch-wash);
+  border-radius: var(--radius-pill);
 }
 
 /* Proof: the explanation and its sources. */
@@ -159,13 +169,14 @@ const proofHtml = computed(() => props.item.info.replace(/<ul>([\s\S]*?)<\/ul>/g
 .proof a {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: var(--line-control);
+  text-decoration-color: var(--accent-soft);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
 }
 
 .proof a:hover {
-  text-decoration-color: var(--ink);
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 .proof code {
